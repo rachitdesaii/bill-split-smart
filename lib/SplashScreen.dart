@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:bill_splitter_project/HomeScreen.dart';
 import 'package:flutter/material.dart';
+import 'package:bill_splitter_project/HomeScreen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -19,38 +19,47 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
 
-    // Animation Controller
+    // Animation controller
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 2),
     );
 
-    // Scale Animation
+    // Scale animation
     _scaleAnimation = Tween<double>(
       begin: 0.6,
       end: 1.0,
     ).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOutBack,
+      ),
     );
 
-    // Fade Animation
+    // Fade animation
     _fadeAnimation = Tween<double>(
       begin: 0.0,
       end: 1.0,
     ).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeIn),
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeIn,
+      ),
     );
 
+    // Start the animation
     _controller.forward();
 
-    // Navigate to Home Screen after 3 seconds
-    Timer(const Duration(seconds: 3), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const Homescreen(), // Replace with your screen
-        ),
-      );
+    // Navigate to Home Screen after 5 seconds
+    Timer(const Duration(seconds: 5), () {
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const Homescreen(),
+          ),
+        );
+      }
     });
   }
 
@@ -68,8 +77,9 @@ class _SplashScreenState extends State<SplashScreen>
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Color(0xFF6A11CB),
-              Color(0xFF2575FC),
+              Color(0xFF0F172A), // Deep navy blue
+              Color(0xFF1D4ED8), // Primary blue
+              Color(0xFF38BDF8), // Light sky blue
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -85,28 +95,58 @@ class _SplashScreenState extends State<SplashScreen>
                 children: [
                   // App Logo
                   Container(
-                    padding: const EdgeInsets.all(24),
+                    width: 160,
+                    height: 160,
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.15),
                       shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.25),
+                        width: 2,
+                      ),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black26,
+                          blurRadius: 20,
+                          spreadRadius: 2,
+                        ),
+                      ],
                     ),
-                    child: Image.asset(name)
+                    clipBehavior: Clip.antiAlias,
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: double.infinity,
+                      child: Image.asset(
+                        'images/bill-logo.png',
+                        width: double.infinity,
+                        height: double.infinity,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return const Icon(
+                            Icons.receipt_long_rounded,
+                            size: 90,
+                            color: Colors.white,
+                          );
+                        },
+                      ),
+                    ),
                   ),
 
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 35),
 
                   // App Name
                   const Text(
-                    'SplitEase',
+                    'Bill Split Smart',
                     style: TextStyle(
-                      fontSize: 36,
+                      fontSize: 34,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                       letterSpacing: 1.2,
                     ),
+                    textAlign: TextAlign.center,
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
 
                   // Tagline
                   const Text(
@@ -114,7 +154,9 @@ class _SplashScreenState extends State<SplashScreen>
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.white70,
+                      letterSpacing: 0.5,
                     ),
+                    textAlign: TextAlign.center,
                   ),
 
                   const SizedBox(height: 50),
